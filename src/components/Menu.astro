@@ -1,0 +1,129 @@
+---
+const menuItems = [
+    {
+        category: "Makanan Utama",
+        items: [
+            {
+                name: "Sate Ayam (10 Tusuk)",
+                price: "25k",
+                desc: "Daging full / campur kulit",
+            },
+            {
+                name: "Sate Ayam (20 Tusuk)",
+                price: "48k",
+                desc: "Lebih hemat ramah kantong",
+            },
+            {
+                name: "Sate Ayam (30 Tusuk)",
+                price: "70k",
+                desc: "Porsi keluarga besar",
+            },
+        ],
+    },
+    {
+        category: "Pelengkap",
+        items: [
+            {
+                name: "Lontong Daun Pisang",
+                price: "3k",
+                desc: "Pulen dan wangi daun",
+            },
+            { name: "Nasi Putih", price: "5k", desc: "Beras pilihan pulen" },
+        ],
+    },
+    {
+        category: "Minuman",
+        items: [
+            {
+                name: "Teh Manis (Panas/Es)",
+                price: "5k",
+                desc: "Gula asli segar",
+            },
+            {
+                name: "Jeruk (Panas/Es)",
+                price: "7k",
+                desc: "Jeruk peras murni",
+            },
+            {
+                name: "Wedang Jahe",
+                price: "8k",
+                desc: "Gula merah & jahe bakar",
+            },
+        ],
+    },
+];
+---
+
+<section id="menu-list" class="py-24 bg-[#0a0a0a] relative">
+    {/* Grid Pattern Background */}
+    <div
+        class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 bg-repeat mix-blend-overlay"
+    >
+    </div>
+
+    <div class="container mx-auto px-4 md:px-8 relative z-10">
+        <div class="text-center mb-16">
+            <h2
+                class="text-4xl md:text-6xl font-serif font-bold text-white mb-4"
+            >
+                Daftar Harga
+            </h2>
+            <div class="w-16 h-1 bg-white/20 mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            {
+                menuItems.map((category) => (
+                    <div class="bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/5 hover:border-white/10 transition-colors group">
+                        <h3 class="text-2xl font-bold text-orange-500 mb-8 border-b border-white/10 pb-4 inline-block w-full">
+                            {category.category}
+                        </h3>
+                        <ul class="space-y-8">
+                            {category.items.map((item) => (
+                                <li class="flex justify-between items-start group/item">
+                                    <div>
+                                        <h4 class="font-bold text-lg text-gray-200 group-hover/item:text-white transition-colors">
+                                            {item.name}
+                                        </h4>
+                                        <p class="text-sm text-gray-500 mt-1">
+                                            {item.desc}
+                                        </p>
+                                    </div>
+                                    <span class="font-bold text-lg text-yellow-400 font-mono">
+                                        {item.price}
+                                    </span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))
+            }
+        </div>
+
+        <div class="mt-20 text-center">
+            <a
+                href="https://wa.me/6281234567890"
+                target="_blank"
+                class="inline-flex items-center gap-3 bg-white text-black px-10 py-4 rounded-full font-bold text-lg hover:bg-gray-200 transition-all shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:scale-105"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-shopping-bag"
+                    ><path
+                        d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"
+                    ></path><path d="M3 6h18"></path><path
+                        d="M16 10a4 4 0 0 1-8 0"></path></svg
+                >
+                Pesan untuk Acara / Katering
+            </a>
+        </div>
+    </div>
+</section>

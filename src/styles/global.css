@@ -1,1 +1,62 @@
 @import "tailwindcss";
+
+@theme {
+  --color-sate-primary: var(--sate-primary);
+  --color-sate-secondary: var(--sate-secondary);
+  --color-sate-accent: var(--sate-accent);
+  --color-sate-bg: var(--sate-bg);
+  --color-sate-text: var(--sate-text);
+  --color-sate-fire: var(--sate-fire);
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+:root {
+  /* Premium Dark Fire Palette */
+  --sate-bg: #0a0a0a;
+  /* Deep Charcoal/Black */
+  --sate-text: #f3f4f6;
+  /* Off-white for readability */
+  --sate-primary: #ea580c;
+  /* Burnt Orange - Primary Action */
+  --sate-secondary: #facc15;
+  /* Bright Yellow/Gold - Highlights */
+  --sate-accent: #171717;
+  /* Neutral Dark for cards */
+  --sate-fire: #dc2626;
+  /* Deep Red for gradients */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--sate-bg);
+    color: var(--sate-text);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-xl;
+  }
+
+  .text-gradient-fire {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-yellow-400 via-orange-500 to-red-600;
+  }
+
+  .bg-gradient-fire {
+    @apply bg-gradient-to-r from-orange-600 to-red-700;
+  }
+}
